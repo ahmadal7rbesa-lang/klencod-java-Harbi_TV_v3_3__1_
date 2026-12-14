@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.harbitv.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.harbitv.app"
+        minSdk 23
+        targetSdk 36
+        versionCode 6
+        versionName "3.3"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Align Kotlin stdlib artifacts. AppCompat 1.7 pulls kotlin-stdlib 1.8.22
+// (which already contains the JDK7/JDK8 classes), while RecyclerView 1.3.2
+// still pulls kotlin-stdlib-jdk7/jdk8 1.6.21 with the same classes, which
+// fails :app:checkDebugDuplicateClasses. Forcing all three to 1.8.22 makes
+// the jdk7/jdk8 artifacts empty shells, removing the duplicates.
+configurations.configureEach {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22',
+              'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22',
+              'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    // Real, scannable QR codes (replaces the decorative matrix drawn in v3.1).
+    implementation 'com.google.zxing:core:3.5.3'
+
+    testImplementation 'junit:junit:4.13.2'
+}
